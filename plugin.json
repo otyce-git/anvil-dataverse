@@ -1,0 +1,15 @@
+{
+  "name": "dv-anvil",
+  "description": "Evidence-first coding agent for Power Platform / Dataverse projects. Adds environment hygiene checks, PAC CLI verification, DDL-safe rollback warnings, and adversarial review tuned for solution components.",
+  "version": "1.0.0",
+  "author": {
+    "name": "otyce-git",
+    "url": "https://github.com/otyce-git"
+  },
+  "homepage": "https://github.com/otyce-git/anvil-dataverse",
+  "repository": "https://github.com/otyce-git/anvil-dataverse",
+  "license": "MIT",
+  "keywords": ["dataverse", "power-platform", "pac", "verification", "code-review", "adversarial", "evidence"],
+  "agents": "agents/",
+  "mcpServers": ".mcp.json"
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DV-Anvil - Evidence-First Coding Agent for Power Platform</title>
+    <meta name="description" content="DV-Anvil is a chat mode for GitHub Copilot CLI that verifies Power Platform and Dataverse changes before presenting them. PAC CLI integration, DDL-safe rollback, adversarial review for solution components.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="#" class="logo">DV-Anvil<span class="logo-gradient">.</span></a>
+            <nav class="main-nav">
+                <a href="#install" class="nav-cta">Install</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ── Hero ──────────────────────────────────── -->
+        <section class="hero">
+            <p class="hero-kicker">A chat mode for GitHub Copilot CLI — built for Power Platform</p>
+            <h1>Dataverse changes are<br>irreversible. <span class="gradient-text">Verify first.</span></h1>
+            <p style="margin:12px 0 0;"><img src="https://img.shields.io/badge/-Built%20with%20Copilot-ffffff?style=flat&logo=githubcopilot&logoColor=333333" alt="Built with Copilot" style="height:20px;"> <img src="https://img.shields.io/badge/Power%20Platform-742774?style=flat&logo=microsoftpowerplatform&logoColor=white" alt="Power Platform" style="height:20px;"></p>
+            <p class="hero-sub">
+                DV-Anvil is Anvil — adapted for Power Platform. It adds PAC CLI verification, 
+                environment hygiene checks, DDL-safe rollback warnings, and adversarial review 
+                tuned for solution components. Your agent should know that <code>git checkout</code> 
+                doesn't undo a dropped Dataverse column.
+            </p>
+            <div class="install-block">
+                <div class="terminal-box" onclick="copyInstall(this)" title="Click to copy">
+                    <span class="prompt">$</span>
+                    <code>copilot plugin install otyce-git/anvil-dataverse</code>
+                    <button class="copy-btn" aria-label="Copy to clipboard">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2v1"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="context-note">Based on <a href="https://github.com/burkeholland/anvil">Anvil by Burke Holland</a>. All the evidence-first rigor, adapted for Dataverse.</p>
+            </div>
+        </section>
+
+        <!-- ── The Problem ───────────────────────────── -->
+        <section class="section">
+            <h2 class="editorial-heading">The problem with AI agents and Dataverse is they don't know what they can't undo.</h2>
+            <div class="editorial-body">
+                <p>General-purpose agents treat a column deletion like a file edit. They tell you to "rollback with <code>git checkout</code>" — but that only restores the source file. The column is gone from Dataverse. Forever. Without a backup.</p>
+                <p>They don't check which environment PAC CLI is pointing to before deploying. They don't run <code>pac solution check</code>. They don't verify the entity actually exists after schema import. And when your production solution is corrupted, it's your fault — not theirs.</p>
+                <p>DV-Anvil knows the difference.</p>
+            </div>
+        </section>
+
+        <!-- ── What DV-Anvil Does ───────────────────────────── -->
+        <section class="section" id="features">
+            <span class="section-label">What DV-Anvil Does</span>
+
+            <div class="feature-list">
+                <div class="feature-row">
+                    <h3 class="feature-name">Environment Hygiene</h3>
+                    <p class="feature-desc">Before touching anything, DV-Anvil runs <code>pac auth show</code> and surfaces which Dataverse environment is active. If the URL looks like production, it pushes back — before you've written a single line.</p>
+                </div>
+                <div class="feature-row">
+                    <h3 class="feature-name">DDL-Safe Rollback</h3>
+                    <p class="feature-desc">Every Evidence Bundle with schema changes includes an explicit warning: <code>git checkout</code> does NOT undo Dataverse DDL. Rollback requires a pre-operation solution backup — and DV-Anvil prompts you to create one before any 🔴 irreversible change.</p>
+                </div>
+                <div class="feature-row">
+                    <h3 class="feature-name">PAC CLI Verification</h3>
+                    <p class="feature-desc">DV-Anvil discovers your project type from file fingerprints — <code>Solution.xml</code>, <code>pcfconfig.json</code>, <code>.csproj</code> with Plugin MSBuild, <code>*.pa.yaml</code> — and runs the right build commands. <code>pac solution check</code>, <code>pac pcf build</code>, <code>dotnet build</code>. All recorded in SQL.</p>
+                </div>
+                <div class="feature-row">
+                    <h3 class="feature-name">Adversarial Review for Solution Components</h3>
+                    <p class="feature-desc">When changed files include <code>customizations.xml</code> or entity YAML, reviewers are briefed on Power Platform: check security role privileges, cascade behavior, choice value collisions, managed property conflicts. Up to 3 models — GPT, Gemini, Claude — each looking for different things.</p>
+                </div>
+                <div class="feature-row">
+                    <h3 class="feature-name">Web API Smoke Test</h3>
+                    <p class="feature-desc">After any schema change, DV-Anvil confirms the table or column actually deployed by querying the Dataverse Web API <code>EntityDefinitions</code> endpoint. Zero rows returned = deployment failed. Caught before you close the session.</p>
+                </div>
+                <div class="feature-row">
+                    <h3 class="feature-name">Solution Export on Commit</h3>
+                    <p class="feature-desc">After auto-committing schema changes, DV-Anvil asks whether to run <code>pac solution export</code> and amend the commit — so your git history reflects what's actually deployed in Dataverse, not just the source files you edited.</p>
+                </div>
+                <div class="feature-row">
+                    <h3 class="feature-name">All of Anvil's Core</h3>
+                    <p class="feature-desc">SQL verification ledger. Baseline snapshots. Session memory. Git autopilot. Pushback on bad ideas. The full Anvil evidence-first methodology — extended, not replaced.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Evidence Bundle ────────────────────────── -->
+        <section class="section" id="how-it-works">
+            <span class="section-label">What You Actually See</span>
+            <h2 class="editorial-heading" style="margin-bottom: 0.5rem;">The Evidence Bundle — Power Platform edition.</h2>
+            <p class="editorial-intro">Every task ends with this. SQL-generated, not written by the model. Baseline vs. after. PAC exit codes. Web API smoke results. Reviewer verdicts. DDL-safe rollback instructions. Confidence level.</p>
+
+            <div class="evidence-demo">
+                <div class="evidence-header-row">
+                    <span class="evidence-title">🔨 DV-Anvil Evidence Bundle</span>
+                    <span class="evidence-meta">task: <code>add-priority-column</code> · size: M · risk: 🟡</span>
+                </div>
+                <div class="evidence-meta-row">
+                    <span>Environment: <code>contoso-dev.crm.dynamics.com</code></span>
+                    <span>Solution: <code>ContosoCore</code> v1.4.2</span>
+                </div>
+                <table class="evidence-table">
+                    <thead>
+                        <tr><th>Phase</th><th>Check</th><th>Result</th><th>Detail</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>baseline</td><td>pac-solution-check</td><td class="pass">✓</td><td class="cmd">0 critical issues</td></tr>
+                        <tr><td>baseline</td><td>dotnet-build</td><td class="pass">✓</td><td class="cmd">Build succeeded</td></tr>
+                        <tr><td>after</td><td>pac-solution-check</td><td class="pass">✓</td><td class="cmd">0 critical issues</td></tr>
+                        <tr><td>after</td><td>dotnet-build</td><td class="pass">✓</td><td class="cmd">Build succeeded</td></tr>
+                        <tr><td>after</td><td>webapi-smoke</td><td class="pass">✓</td><td class="cmd">cr123_priority column confirmed in EntityDefinitions</td></tr>
+                        <tr><td>review</td><td>gpt-5.3-codex</td><td class="pass">✓</td><td class="cmd">No issues · security roles verified</td></tr>
+                    </tbody>
+                </table>
+                <div class="evidence-footer">
+                    <span>Regressions: <strong>None</strong></span>
+                    <span>Confidence: <strong>High</strong></span>
+                    <span class="rollback-warn">Rollback: <code>git revert HEAD</code> (source only) · ⚠️ Column deletion requires backup restore</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── The Loop ──────────────────────────────── -->
+        <section class="section">
+            <span class="section-label">Under The Hood</span>
+            <h2 class="editorial-heading">The same loop as Anvil. Dataverse-aware.</h2>
+
+            <ol class="loop-list">
+                <li>
+                    <strong>Understand & Recall</strong>
+                    <span>Parses your request. Checks session history. Identifies solution name and version from <code>Solution.xml</code>.</span>
+                </li>
+                <li>
+                    <strong>Environment Hygiene</strong>
+                    <span>Runs <code>pac auth show</code>. Warns if active environment looks like production. Prompts for backup before any 🔴 DDL change.</span>
+                </li>
+                <li>
+                    <strong>Survey & Pushback</strong>
+                    <span>Searches for existing components to reuse. Tells you if the approach is wrong — especially if the DDL is irreversible.</span>
+                </li>
+                <li>
+                    <strong>Baseline</strong>
+                    <span>Snapshots build, PAC solution check, Web API state into SQL. The "before" photo, including what's deployed.</span>
+                </li>
+                <li>
+                    <strong>The Forge</strong>
+                    <span>PAC CLI build + check, dotnet build, Web API smoke test — all recorded. Adversarial reviewers briefed on Dataverse semantics. Issues fixed before you see anything.</span>
+                </li>
+                <li>
+                    <strong>Evidence & Commit</strong>
+                    <span>SQL-generated report. DDL-safe rollback instructions. Auto-commit. Optional solution export to keep git in sync.</span>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ── Install CTA ───────────────────────────── -->
+        <section class="cta-section" id="install">
+            <h2>One command.</h2>
+            <div class="install-block">
+                <div class="terminal-box" onclick="copyInstall(this)" title="Click to copy">
+                    <span class="prompt">$</span>
+                    <code>copilot plugin install otyce-git/anvil-dataverse</code>
+                    <button class="copy-btn" aria-label="Copy to clipboard">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2v1"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="install-hint">Then run <code>copilot</code> and select the <strong>dv-anvil</strong> agent.</p>
+                <p class="context-note">Requires <a href="https://aka.ms/PowerAppsCLI">PAC CLI</a> for full verification. Falls back gracefully if not installed.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Built on <a href="https://github.com/burkeholland/anvil">Anvil by Burke Holland</a> · <a href="https://github.com/otyce-git/anvil-dataverse">GitHub</a></p>
+        </div>
+    </footer>
+
+    <script>
+        function copyInstall(el) {
+            const code = el.querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = el.querySelector('.copy-btn');
+                btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+                setTimeout(() => {
+                    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2v1"/></svg>';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
